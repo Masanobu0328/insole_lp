@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>BIONIC-SOLE | AI-Driven Functional Orthotics</title>
+    <meta name="description"
+        content="ReAdjust BIONIC-SOLE: The world's first AI-driven functional insole designed by physiotherapists. Upgrade your movement with bionic technology.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans JP', 'sans-serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#1e293b',
+                            900: '#0f172a',
+                            950: '#020617',
+                        },
+                        medical: {
+                            blue: '#06b6d4', /* Cyan-500 */
+                            dark: '#0891b2',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f172a;
+            /* Slate 900 */
+            color: #f1f5f9;
+            overflow-x: hidden;
+        }
+
+        .main-nav {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: #f1f5f9;
+        }
+
+        .text-gradient-clean {
+            background: linear-gradient(90deg, #22d3ee, #2dd4bf);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .video-overlay {
+            background: linear-gradient(to right, rgba(2, 6, 23, 0.85) 0%, rgba(2, 6, 23, 0.7) 50%, rgba(2, 6, 23, 0.5) 100%);
+        }
+
+        img {
+            border: none !important;
+            box-shadow: none !important;
+            background: transparent !important;
+        }
+    </style>
+</head>
+
+<body class="antialiased selection:bg-cyan-500 selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 main-nav transition-all duration-300">
+        <div class="container mx-auto px-4 md:px-6 h-16 md:h-20 flex justify-between items-center">
+            <a href="#" class="flex items-center group">
+                <img src="./assets/images/ロゴ案２.png" alt="BIONIC-SOLE Logo"
+                    class="h-10 md:h-12 w-auto block transition hover:opacity-80">
+            </a>
+            <div class="flex items-center gap-3 md:gap-4">
+                <button onclick="toggleLanguage()"
+                    class="flex items-center gap-2 text-xs md:text-sm font-medium text-gray-400 hover:text-white transition">
+                    <span id="lang-display">EN / JP</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                    </svg>
+                </button>
+                <a href="#contact"
+                    class="bg-cyan-600 hover:bg-cyan-500 text-white px-4 py-2 md:px-6 md:py-2.5 rounded-full font-semibold transition duration-300 text-[10px] md:text-sm shadow-lg whitespace-nowrap"
+                    data-i18n="cta_nav">
+                    Book Now
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section -->
+    <header class="min-h-screen flex items-center relative overflow-hidden pt-24 pb-20 md:py-16 bg-slate-950">
+        <video autoplay muted loop playsinline class="absolute inset-0 w-full h-full object-cover z-0 opacity-70">
+            <source src="./assets/images/動画の要望と生成完了.mp4" type="video/mp4">
+        </video>
+        <div class="absolute inset-0 video-overlay z-10"></div>
+
+        <div
+            class="container mx-auto px-4 md:px-6 relative z-20 flex flex-col md:grid md:grid-cols-2 gap-8 items-center">
+            <div class="text-center md:text-left order-1 md:row-start-1 md:col-start-1">
+                <div
+                    class="inline-block px-3 py-1 mb-6 border border-cyan-500/30 rounded-full bg-cyan-500/10 backdrop-blur-sm">
+                    <span class="text-cyan-400 text-[10px] md:text-xs font-bold tracking-widest uppercase"
+                        data-i18n="hero_tag">AI x Professional Physiotherapist</span>
+                </div>
+                <h1
+                    class="text-[28px] sm:text-4xl md:text-6xl font-bold mb-4 md:mb-6 leading-tight tracking-tight text-white">
+                    <span data-i18n="hero_title_1" class="block">Don't just support the arch.</span>
+                    <span class="text-gradient-clean block mt-1" data-i18n="hero_title_2">Rewrite your movement.</span>
+                </h1>
+                <p class="text-base md:text-xl text-gray-300 mb-0 md:mb-8 max-w-lg mx-auto md:mx-0 font-light"
+                    data-i18n="hero_desc">
+                    Most insoles only look at "static" feet. <strong>BIONIC-SOLE</strong> combines human expertise and
+                    AI to upgrade your body's foundation.
+                </p>
+            </div>
+            <div class="block relative mt-4 md:mt-0 order-2 md:order-none md:col-start-2 md:row-start-1 md:row-span-2">
+                <img src="./assets/images/インソール.png"
+                    class="w-full max-w-[260px] md:max-w-full h-auto block mx-auto py-4">
+            </div>
+            <div
+                class="flex justify-center md:justify-start order-3 md:order-none md:col-start-1 md:row-start-2 pt-4 md:pt-0">
+                <a href="#contact"
+                    class="bg-cyan-600 hover:bg-cyan-500 text-white px-8 py-4 rounded-full font-semibold text-base md:text-lg transition duration-300 shadow-lg transform hover:scale-105"
+                    data-i18n="cta_hero">
+                    Unlock Your Potential
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Targeting & Empathy -->
+    <section class="py-16 md:py-24 bg-slate-900 relative">
+        <div class="container mx-auto px-4 md:px-6 relative z-10 text-center">
+            <div class="mb-12 md:mb-16">
+                <span class="text-cyan-400 font-bold tracking-widest text-sm uppercase mb-2 block"
+                    data-i18n="target_sub">Is this you?</span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white" data-i18n="target_title">Do you face these
+                    challenges?</h2>
+                <p class="text-gray-400 text-sm md:text-base" data-i18n="target_desc">We designed BIONIC-SOLE for people
+                    who refuse to let pain dictate their life.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                <!-- Target Cards Refined -->
+                <div
+                    class="bg-slate-800/40 p-6 rounded-3xl border border-white/5 hover:border-cyan-500/30 transition-all duration-300 group">
+                    <div class="mb-6 overflow-hidden rounded-2xl">
+                        <img src="./assets/images/target_pain_alignment_correction.png"
+                            class="w-full h-auto transition duration-500 group-hover:scale-105">
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2" data-i18n="target_1_title">Chronic Pain</h3>
+                    <p class="text-cyan-400 text-[10px] font-bold uppercase tracking-wider mb-5"
+                        data-i18n="target_1_desc">Resigning yourself to discomfort?</p>
+                    <div class="bg-slate-950/40 p-5 rounded-2xl border border-white/5" data-i18n="target_1_list">
+                        <!-- List items injected -->
+                    </div>
+                </div>
+
+                <div
+                    class="bg-slate-800/40 p-6 rounded-3xl border border-white/5 hover:border-cyan-500/30 transition-all duration-300 group">
+                    <div class="mb-6 overflow-hidden rounded-2xl">
+                        <img src="./assets/images/target_work_energy_return.png"
+                            class="w-full h-auto transition duration-500 group-hover:scale-105">
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2" data-i18n="target_2_title">Professionals</h3>
+                    <p class="text-cyan-400 text-[10px] font-bold uppercase tracking-wider mb-5"
+                        data-i18n="target_2_desc">Standing jobs that drain your energy.</p>
+                    <div class="bg-slate-950/40 p-5 rounded-2xl border border-white/5" data-i18n="target_2_list">
+                        <!-- List items injected -->
+                    </div>
+                </div>
+
+                <div
+                    class="bg-slate-800/40 p-6 rounded-3xl border border-white/5 hover:border-cyan-500/30 transition-all duration-300 group">
+                    <div class="mb-6 overflow-hidden rounded-2xl">
+                        <img src="./assets/images/target_active_performance_run.png"
+                            class="w-full h-auto transition duration-500 group-hover:scale-105">
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2" data-i18n="target_3_title">Performance</h3>
+                    <p class="text-cyan-400 text-[10px] font-bold uppercase tracking-wider mb-5"
+                        data-i18n="target_3_desc">Going beyond your limits.</p>
+                    <div class="bg-slate-950/40 p-5 rounded-2xl border border-white/5" data-i18n="target_3_list">
+                        <!-- List items injected -->
+                    </div>
+                </div>
+            </div>
+
+            <a href="#contact"
+                class="inline-block bg-slate-800 hover:bg-slate-700 text-white border border-gray-600 px-8 py-3 rounded-full font-medium transition duration-300"
+                data-i18n="cta_secondary">
+                Find Your Solution
+            </a>
+        </div>
+    </section>
+
+    <!-- 3. The GAP & Solution -->
+    <section id="solution" class="py-16 md:py-24 bg-slate-800">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="flex flex-col md:flex-row gap-10 md:gap-16 items-center">
+                <div class="w-full md:w-1/2 text-center md:text-left">
+                    <h2 class="text-2xl md:text-4xl font-bold mb-6 text-white" data-i18n="gap_title">Why Traditional
+                        Insoles Fail</h2>
+                    <p class="text-gray-400 mb-8 leading-relaxed text-sm md:text-base" data-i18n="gap_text_1">
+                        Most insoles are made from <strong>static molds</strong>. But you don't stand still; you walk,
+                        run, and work. A static solution cannot fix a dynamic problem.
+                    </p>
+                    <div class="bg-slate-900 p-6 md:p-8 rounded-2xl border border-cyan-500/20 text-left">
+                        <h3 class="text-xl font-bold text-white mb-3" data-i18n="gap_sol_title">The BIONIC-SOLE
+                            Difference</h3>
+                        <p class="text-cyan-400 font-bold mb-2">Human Expertise + AI Precision</p>
+                        <p class="text-gray-400 text-sm" data-i18n="gap_sol_desc">
+                            We combine the clinical eye of a Physiotherapist with AI data analysis. This ensures medical
+                            relevance and digital precision.
+                        </p>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <img src="./assets/images/ai_gait_data_dashboard_1770091574539.png"
+                        class="w-full h-auto block mx-auto rounded-xl">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. The PROCESS (Timeline Layout) -->
+    <section class="py-16 md:py-24 bg-slate-900 relative overflow-hidden">
+        <div class="container mx-auto px-4 md:px-6 max-w-4xl relative z-10">
+            <div class="text-center mb-16">
+                <span class="text-cyan-400 font-bold tracking-widest text-sm uppercase mb-2 block"
+                    data-i18n="process_sub">How it works</span>
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white" data-i18n="process_title">The Bionic Protocol
+                </h2>
+            </div>
+
+            <!-- Timeline Container -->
+            <div class="space-y-12 relative">
+                <!-- Vertical Line (Visible on all screens) -->
+                <div
+                    class="absolute left-6 top-8 bottom-8 w-0.5 bg-gradient-to-b from-cyan-500 to-transparent md:left-1/2 md:-ml-px">
+                </div>
+
+                <!-- Step 1 -->
+                <div class="relative flex flex-col md:flex-row items-center md:justify-between group">
+                    <div class="flex-1 md:w-5/12 mb-4 md:mb-0 md:text-right order-2 md:order-1 pl-16 md:pl-0 md:pr-12">
+                        <h3 class="text-lg font-bold text-white mb-2" data-i18n="proc_1_title">Gait Analysis</h3>
+                        <p class="text-gray-400 text-sm" data-i18n="proc_1_desc">Computer vision analysis of your
+                            walking pattern.</p>
+                    </div>
+                    <div class="absolute left-0 md:static md:w-2/12 flex justify-center order-1 md:order-2">
+                        <div
+                            class="w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center border-2 border-cyan-500 text-white font-bold z-10 shadow-[0_0_15px_rgba(6,182,212,0.5)]">
+                            1</div>
+                    </div>
+                    <div class="flex-1 md:w-5/12 pl-16 md:pl-12 order-3">
+                        <img src="./assets/images/lp_process_1_gait_bright.png"
+                            class="rounded-lg shadow-lg border border-gray-700 w-full h-auto">
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative flex flex-col md:flex-row items-center md:justify-between group">
+                    <div class="flex-1 md:w-5/12 mb-4 md:mb-0 order-2 pl-16 md:pl-0 md:pr-12 md:text-right md:order-3">
+                        <h3 class="text-lg font-bold text-white mb-2" data-i18n="proc_2_title">Bio-Design</h3>
+                        <p class="text-gray-400 text-sm" data-i18n="proc_2_desc">AI generates a custom lattice structure
+                            based on your data.</p>
+                    </div>
+                    <div class="absolute left-0 md:static md:w-2/12 flex justify-center order-1 md:order-2">
+                        <div
+                            class="w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center border-2 border-cyan-500 text-white font-bold z-10 shadow-[0_0_15px_rgba(6,182,212,0.5)]">
+                            2</div>
+                    </div>
+                    <div class="flex-1 md:w-5/12 pl-16 md:pl-12 order-3 md:order-1">
+                        <img src="./assets/images/lp_process_2_design_action.png"
+                            class="rounded-lg shadow-lg border border-gray-700 w-full h-auto">
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative flex flex-col md:flex-row items-center md:justify-between group">
+                    <div class="flex-1 md:w-5/12 mb-4 md:mb-0 md:text-right order-2 md:order-1 pl-16 md:pl-0 md:pr-12">
+                        <h3 class="text-lg font-bold text-white mb-2" data-i18n="proc_3_title">3D Fabrication</h3>
+                        <p class="text-gray-400 text-sm" data-i18n="proc_3_desc">Manufactured using medical-grade TPU
+                            for perfect bounce.</p>
+                    </div>
+                    <div class="absolute left-0 md:static md:w-2/12 flex justify-center order-1 md:order-2">
+                        <div
+                            class="w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center border-2 border-cyan-500 text-white font-bold z-10 shadow-[0_0_15px_rgba(6,182,212,0.5)]">
+                            3</div>
+                    </div>
+                    <div class="flex-1 md:w-5/12 pl-16 md:pl-12 order-3">
+                        <img src="./assets/images/lp_process_3_print_action.png"
+                            class="rounded-lg shadow-lg border border-gray-700 w-full h-auto">
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="relative flex flex-col md:flex-row items-center md:justify-between group">
+                    <div class="flex-1 md:w-5/12 mb-4 md:mb-0 order-2 pl-16 md:pl-0 md:pr-12 md:text-right md:order-3">
+                        <h3 class="text-lg font-bold text-white mb-2" data-i18n="proc_4_title">Fitting</h3>
+                        <p class="text-gray-400 text-sm" data-i18n="proc_4_desc">Final adjustment by a Physiotherapist
+                            to ensure comfort.</p>
+                    </div>
+                    <div class="absolute left-0 md:static md:w-2/12 flex justify-center order-1 md:order-2">
+                        <div
+                            class="w-12 h-12 bg-slate-800 rounded-full flex items-center justify-center border-2 border-cyan-500 text-white font-bold z-10 shadow-[0_0_15px_rgba(6,182,212,0.5)]">
+                            4</div>
+                    </div>
+                    <div class="flex-1 md:w-5/12 pl-16 md:pl-12 order-3 md:order-1">
+                        <img src="./assets/images/lp_process_4_fitting_masa.png"
+                            class="rounded-lg shadow-lg border border-gray-700 w-full h-auto">
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 text-center">
+                <a href="#contact"
+                    class="bg-cyan-600 hover:bg-cyan-500 text-white px-8 py-4 rounded-full font-semibold text-base transition duration-300 shadow-lg"
+                    data-i18n="cta_process">
+                    Start Your Protocol
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Story / Authority -->
+    <section class="py-16 md:py-24 bg-slate-800">
+        <div class="container mx-auto px-4 md:px-6 max-w-4xl text-center md:text-left">
+            <div
+                class="flex flex-col md:flex-row items-center gap-8 md:gap-12 bg-slate-900 p-6 md:p-8 rounded-2xl border border-gray-700">
+                <div
+                    class="w-28 h-28 md:w-40 md:h-40 relative rounded-full overflow-hidden flex-shrink-0 mx-auto md:mx-0">
+                    <img src="./assets/images/DSC02611.JPG" alt="Masa Profile" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <h3 class="text-xl md:text-2xl font-bold text-white mb-2">Masa</h3>
+                    <p class="text-cyan-500 font-medium mb-4 text-sm uppercase tracking-widest">Physiotherapist /
+                        Founder</p>
+                    <p class="text-gray-300 italic text-sm md:text-base leading-relaxed" data-i18n="profile_desc">
+                        "I saw too many patients returning with the same pain because their foundation—their
+                        movement—was never corrected. I created BIONIC-SOLE to bridge the gap between biological
+                        intuition and digital engineering."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Technology -->
+    <section class="py-16 md:py-24 bg-slate-900">
+        <div class="container mx-auto px-4 md:px-6 text-center">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 md:mb-16 text-white" data-i18n="tech_title">Medical Grade
+                Technology</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8 text-left">
+                <div class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-gray-700">
+                    <h3 class="text-lg font-bold text-white mb-2" data-i18n="benefit_1_title">Ultra Lightweight</h3>
+                    <p class="text-gray-400 text-sm" data-i18n="benefit_1_text">Precision-engineered lattice structure
+                        reduces weight without compromising stability.</p>
+                </div>
+                <div class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-gray-700">
+                    <h3 class="text-lg font-bold text-white mb-2" data-i18n="benefit_2_title">Energy Return</h3>
+                    <p class="text-gray-400 text-sm" data-i18n="benefit_2_text">Responsive material properties aid
+                        propulsion and reduce fatigue.</p>
+                </div>
+                <div class="bg-slate-800 p-6 md:p-8 rounded-2xl border border-gray-700">
+                    <h3 class="text-lg font-bold text-white mb-2" data-i18n="benefit_3_title">Hygienic Design</h3>
+                    <p class="text-gray-400 text-sm" data-i18n="benefit_3_text">Breathable, washable, and resistant to
+                        moisture accumulation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Pricing -->
+    <section class="py-16 md:py-24 bg-slate-950 text-center">
+        <div class="container mx-auto px-4 md:px-6">
+            <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white" data-i18n="pricing_title">Invest in Your Future
+                Self</h2>
+            <p class="text-gray-400 text-sm md:text-base mb-12" data-i18n="pricing_desc">Transparent pricing. No hidden
+                fees. Lifetime value.</p>
+
+            <div
+                class="max-w-lg mx-auto bg-slate-800 rounded-3xl border border-cyan-500/30 p-1 relative overflow-hidden shadow-2xl">
+                <div
+                    class="absolute top-0 right-0 bg-yellow-500 text-black text-[10px] font-bold px-3 py-1 rounded-bl-lg z-10 uppercase tracking-widest">
+                    4 LEFT
+                </div>
+                <div class="relative bg-slate-800 p-8 md:p-12 h-full rounded-[22px] flex flex-col items-center">
+                    <h3 class="text-2xl font-bold text-white mb-1" data-i18n="plan_name">BIONIC Standard</h3>
+                    <p class="text-cyan-400 text-sm font-medium mb-8" data-i18n="plan_sub">Personalized Functional
+                        Orthotics</p>
+
+                    <div class="flex flex-col items-center mb-8 border-b border-gray-700 w-full pb-8">
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="text-gray-500 line-through text-lg decoration-red-500">$460</span>
+                            <span
+                                class="bg-red-500/10 text-red-400 text-xs font-bold px-2 py-0.5 rounded border border-red-500/20">-35%</span>
+                        </div>
+                        <div class="flex items-end">
+                            <span class="text-5xl font-bold text-white">$300</span>
+                            <span class="text-gray-500 ml-2 mb-2 text-sm" data-i18n="plan_unit">/ pair</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-4 mb-10 text-gray-300 text-sm w-full max-w-xs text-left">
+                        <p class="flex items-center gap-3"><span class="text-cyan-500">✓</span> <span
+                                data-i18n="plan_feat_1">Full Gait & Motion Analysis</span></p>
+                        <p class="flex items-center gap-3"><span class="text-cyan-500">✓</span> <span
+                                data-i18n="plan_feat_2">Custom 3D Printed (TPU)</span></p>
+                        <p class="flex items-center gap-3"><span class="text-cyan-500">✓</span> <span
+                                data-i18n="plan_feat_3">Professional Fitting Session</span></p>
+                    </div>
+
+                    <div class="bg-cyan-900/20 border border-cyan-500/20 rounded-2xl p-5 mb-8 w-full text-center">
+                        <p class="text-cyan-400 font-bold text-xs uppercase mb-2 tracking-widest"
+                            data-i18n="repeat_label">Lifetime Value</p>
+                        <p class="text-gray-300 text-xs leading-relaxed" data-i18n="repeat_desc">
+                            We keep your data. 2nd pair reprint: $150.
+                        </p>
+                    </div>
+                    <a href="#contact"
+                        class="block w-full bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-4 rounded-2xl text-center transition duration-300 shadow-xl"
+                        data-i18n="plan_cta">
+                        Claim Your Discount
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-16 md:py-24 bg-slate-900 text-center">
+        <div class="container mx-auto px-4 md:px-6 max-w-3xl text-left">
+            <h2 class="text-2xl font-bold text-white mb-8 text-center">FAQ</h2>
+            <div class="space-y-4 text-left">
+                <div class="bg-slate-800 rounded-lg p-6 border border-gray-700">
+                    <h3 class="text-white font-bold mb-2" data-i18n="faq_1_q">Do I need to visit in person?</h3>
+                    <p class="text-gray-400 text-sm" data-i18n="faq_1_a">Yes. For the initial analysis and fitting,
+                        physical assessment is crucial for accuracy. Re-orders can be done online.</p>
+                </div>
+                <div class="bg-slate-800 rounded-lg p-6 border border-gray-700">
+                    <h3 class="text-white font-bold mb-2" data-i18n="faq_2_q">How long do they last?</h3>
+                    <p class="text-gray-400 text-sm" data-i18n="faq_2_a">Typical lifespan is 1-2 years depending on
+                        usage. TPU is more durable than traditional foam.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact" class="py-16 md:py-24 bg-black border-t border-gray-800">
+        <div class="container mx-auto px-4 md:px-6 max-w-2xl text-center">
+            <div class="mb-12">
+                <h2 class="text-2xl md:text-3xl font-bold mb-4 text-white" data-i18n="contact_title">Start Your Journey
+                </h2>
+                <p class="text-gray-400 text-sm" data-i18n="contact_desc">Fill out the form below. We will contact you
+                    shortly.</p>
+            </div>
+            <form class="space-y-6 text-left">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 mb-2 uppercase"
+                            data-i18n="form_name">Name</label>
+                        <input type="text"
+                            class="w-full bg-slate-800 border border-gray-700 rounded-lg text-white p-3 focus:outline-none focus:border-cyan-500 transition"
+                            placeholder="John Doe">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-gray-400 mb-2 uppercase"
+                            data-i18n="form_email">Email</label>
+                        <input type="email"
+                            class="w-full bg-slate-800 border border-gray-700 rounded-lg text-white p-3 focus:outline-none focus:border-sky-500 transition"
+                            placeholder="john@example.com">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-400 mb-2 uppercase"
+                        data-i18n="form_message">Symptoms / Goals</label>
+                    <textarea
+                        class="w-full bg-slate-800 border border-gray-700 rounded-lg text-white p-3 focus:outline-none focus:border-sky-500 transition h-32"
+                        placeholder="Tell me about your pain..."></textarea>
+                </div>
+                <button type="button"
+                    class="w-full bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-4 rounded-lg text-center transition duration-300 shadow-lg font-bold uppercase tracking-widest text-sm"
+                    data-i18n="form_btn">
+                    Submit Request
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 py-16 border-t border-gray-800 text-center">
+        <div class="container mx-auto px-6">
+            <img src="./assets/images/ロゴ案２.png" alt="BIONIC-SOLE"
+                class="h-12 w-auto block mx-auto mb-8 transition hover:opacity-80">
+            <p class="text-gray-500 text-[10px] uppercase tracking-[0.2em] font-medium">&copy; 2026 BIONIC-SOLE. All
+                rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const translations = {
+            en: {
+                cta_nav: "Book Now",
+                hero_tag: "AI x Professional Physiotherapist",
+                hero_title_1: "Don't just support the arch.",
+                hero_title_2: "Rewrite your movement.",
+                hero_desc: "Most insoles only look at \"static\" feet. BIONIC-SOLE combines human expertise and AI to upgrade your body's foundation.",
+                cta_hero: "Unlock Your Potential",
+                hero_micro: "No risk. Free initial consultation.",
+
+                target_sub: "Is this you?",
+                target_title: "Do you face these challenges?",
+                target_desc: "We designed BIONIC-SOLE for people who refuse to let pain dictate their life.",
+                target_1_title: "Chronic Pain",
+                target_1_desc: "Don't let pain become your 'normal'.",
+                target_1_list: "<ul class='space-y-3 text-left'><li class='flex items-start gap-2'><span class='text-cyan-500'>・</span><span>Knee pain during walking</span></li><li class='flex items-start gap-2'><span class='text-cyan-500'>・</span><span>Plantar fasciitis (heel pain)</span></li><li class='flex items-start gap-2'><span class='text-cyan-500'>・</span><span>Chronic lower back pain</span></li><li class='flex items-start gap-2'><span class='text-cyan-500'>・</span><span>Hip & joint discomfort</span></li></ul>",
+                target_2_title: "Professionals",
+                target_2_desc: "For those who stand to serve others.",
+                target_2_list: "<ul class='space-y-3 text-left'><li class='flex items-start gap-2'><span class='text-cyan-500'>・</span><span>Chefs & Hospitality staff</span></li><li class='flex items-start gap-2'><span class='text-cyan-500'>・</span><span>Medical & Healthcare workers</span></li><li class='flex items-start gap-2'><span class='text-cyan-500'>・</span><span>Hair stylists & Barbers</span></li><li class='flex items-start gap-2'><span class='text-cyan-500'>・</span><span>Retail professionals</span></li></ul>",
+                target_3_title: "Performance",
+                target_3_desc: "Upgrade your movement foundation.",
+                target_3_list: "<ul class='space-y-3 text-left'><li class='flex items-start gap-2'><span class='text-cyan-500'>・</span><span>Gym & Fitness training</span></li><li class='flex items-start gap-2'><span class='text-cyan-500'>・</span><span>Running & Marathons</span></li><li class='flex items-start gap-2'><span class='text-cyan-500'>・</span><span>Walking for health</span></li><li class='flex items-start gap-2'><span class='text-cyan-500'>・</span><span>Injury prevention</span></li></ul>",
+                cta_secondary: "Find Your Solution",
+
+                gap_title: "Why Traditional Insoles Fail",
+                gap_text_1: "Most insoles are made from <strong>static molds</strong>. But you don't stand still; you walk, run, and work. A static solution cannot fix a dynamic problem.",
+                gap_sol_title: "The BIONIC-SOLE Difference",
+                gap_sol_desc: "We combine the clinical eye of a Physiotherapist with AI data analysis. This ensures medical relevance and digital precision.",
+
+                process_sub: "How it works",
+                process_title: "The Bionic Protocol",
+                proc_1_title: "Gait Analysis",
+                proc_1_desc: "Computer vision analysis of your walking pattern.",
+                proc_2_title: "Bio-Design",
+                proc_2_desc: "AI generates a custom lattice structure.",
+                proc_3_title: "3D Fabrication",
+                proc_3_desc: "Manufactured using medical-grade TPU.",
+                proc_4_title: "Fitting",
+                proc_4_desc: "Final adjustment by a Physiotherapist.",
+                cta_process: "Start Your Protocol",
+
+                profile_desc: "\"I saw too many patients returning with the same pain because their foundation—their movement—was never corrected. I created BIONIC-SOLE to bridge the gap between biological intuition and digital engineering.\"",
+
+                tech_title: "Medical Grade Technology",
+                benefit_1_title: "Ultra Lightweight",
+                benefit_1_text: "Precision-engineered lattice structure reduces weight without compromising stability.",
+                benefit_2_title: "Energy Return",
+                benefit_2_text: "Responsive material properties aid propulsion and reduce fatigue.",
+                benefit_3_title: "Hygienic Design",
+                benefit_3_text: "Breathable, washable, and resistant to moisture accumulation.",
+
+                pricing_title: "Invest in Your Future Self",
+                pricing_desc: "Transparent pricing. No hidden fees. Lifetime value.",
+                plan_name: "BIONIC Standard",
+                plan_sub: "Personalized Functional Orthotics",
+                plan_unit: "/ pair",
+                plan_feat_1: "Full Gait & Motion Analysis",
+                plan_feat_2: "Custom 3D Printed (TPU)",
+                plan_feat_3: "Professional Fitting Session",
+                repeat_label: "Lifetime Value",
+                repeat_desc: "We keep your data. 2nd pair reprint: $150.",
+                plan_cta: "Claim Your Discount",
+
+                faq_1_q: "Do I need to visit in person?",
+                faq_1_a: "Yes. For the initial analysis and fitting, physical assessment is crucial for accuracy. Re-orders can be done online.",
+                faq_2_q: "How long do they last?",
+                faq_2_a: "Typical lifespan is 1-2 years depending on usage. TPU is more durable than traditional foam.",
+
+                contact_title: "Start Your Journey",
+                contact_desc: "Fill out the form below. We will contact you shortly.",
+                form_name: "Name",
+                form_email: "Email",
+                form_message: "Symptoms / Goals",
+                form_btn: "Submit Request"
+            },
+            ja: {
+                cta_nav: "無料相談を予約",
+                hero_tag: "AI × 熟練理学療法士",
+                hero_title_1: "ただ「支える」だけじゃない。",
+                hero_title_2: "あなたの「動き」を進化させる。",
+                hero_desc: "従来のインソールは「止まった状態」しか見ていません。BIONIC-SOLEは、理学療法士の視点とAI解析を融合。歩くたびに身体が整う、次世代の機能性インソールです。",
+                cta_hero: "本来のパフォーマンスを解放する",
+                hero_micro: "まずは無料相談から。リスクはありません。",
+
+                target_sub: "こんなお悩みありませんか？",
+                target_title: "その痛み、諦めていませんか？",
+                target_desc: "痛みに人生をコントロールされるのは、もう終わりにしましょう。",
+                target_1_title: "繰り返す痛み",
+                target_1_desc: "その痛み、諦めるのが「当たり前」になっていませんか？",
+                target_1_list: "<ul class='space-y-3 text-left'><li class='flex items-start gap-2'><span class='text-cyan-500'>・</span><span>歩く時のひざの痛み</span></li><li class='flex items-start gap-2'><span class='text-cyan-500'>・</span><span>足底筋膜炎（かかとの痛み）</span></li><li class='flex items-start gap-2'><span class='text-cyan-500'>・</span><span>慢性的な腰痛</span></li><li class='flex items-start gap-2'><span class='text-cyan-500'>・</span><span>股関節・関節の違和感</span></li></ul>",
+                target_2_title: "プロフェッショナル",
+                target_2_desc: "1日中、誰かのために立ち続けるあなたへ。",
+                target_2_list: "<ul class='space-y-3 text-left'><li class='flex items-start gap-2'><span class='text-cyan-500'>・</span><span>料理人・ホールスタッフ</span></li><li class='flex items-start gap-2'><span class='text-cyan-500'>・</span><span>医師・看護師・介護職</span></li><li class='flex items-start gap-2'><span class='text-cyan-500'>・</span><span>美容師・理容師</span></li><li class='flex items-start gap-2'><span class='text-cyan-500'>・</span><span>販売・接客業</span></li></ul>",
+                target_3_title: "パフォーマンス向上",
+                target_3_desc: "動きの「土台」からアップデートする。",
+                target_3_list: "<ul class='space-y-3 text-left'><li class='flex items-start gap-2'><span class='text-cyan-500'>・</span><span>ジム・フィットネス</span></li><li class='flex items-start gap-2'><span class='text-cyan-500'>・</span><span>ランニング・マラソン</span></li><li class='flex items-start gap-2'><span class='text-cyan-500'>・</span><span>健康のためのウォーキング</span></li><li class='flex items-start gap-2'><span class='text-cyan-500'>・</span><span>怪我の予防・再発防止</span></li></ul>",
+                cta_secondary: "解決策を見る",
+
+                gap_title: "なぜ、オーダーメイドでも失敗するのか？",
+                gap_text_1: "最大の理由は、<strong>「静止画（足型）」で作っているから</strong>です。しかし、人は歩き、走り、動く生き物です。止まっている時の形だけ合わせても、動いた時の痛みは解決できません。",
+                gap_sol_title: "BIONIC-SOLEという「答え」",
+                gap_sol_desc: "私たちは「動画（歩行）」を見ます。理学療法士の臨床的な目と、AIによる精密なデータ解析。このハイブリッドなアプローチこそが、医学的根拠のある「動的な正解」を導き出します。",
+
+                process_sub: "作成プロセス",
+                process_title: "バイオニック・プロトコル",
+                proc_1_title: "歩行解析",
+                proc_1_desc: "最新の画像解析技術で、歩き方の癖や関節のズレを可視化します。",
+                proc_2_title: "バイオデザイン",
+                proc_2_desc: "解析データに基づき、AIがあなた専用のラティス構造（網目）を設計します。",
+                proc_3_title: "3Dプリント",
+                proc_3_desc: "医療用グレードのTPU素材を使用し、ミクロン単位の精度で出力します。",
+                proc_4_title: "フィッティング",
+                proc_4_desc: "理学療法士が最終確認を行い、あなたの足と靴に完璧にフィットさせます。",
+                cta_process: "プロトコルを開始する",
+
+                profile_desc: "治療しても、また痛みが戻ってしまう...そんな患者様を救いたい一心で開発しました。根本原因である『動き』を変えない限り、本当の解決はありません。生物学的な直感とデジタル工学の融合、それがBIONIC-SOLEです。",
+
+                tech_title: "医療グレードのテクノロジー",
+                benefit_1_title: "羽のような軽さ",
+                benefit_1_text: "計算された格子構造により、強度を保ったまま驚異的な軽量化を実現しました。",
+                benefit_2_title: "バネのような推進力",
+                benefit_2_text: "着地の衝撃を吸収し、それを次の一歩へのエネルギーに変えます。疲れ知らずの足へ。",
+                benefit_3_title: "丸洗いできる清潔さ",
+                benefit_3_text: "通気性抜群で、汗や雨も気になりません。汚れたらそのまま洗えるので、常に衛生的です。",
+
+                pricing_title: "未来の自分への投資",
+                pricing_desc: "透明な価格設定。追加料金や隠れたコストは一切ありません。",
+                plan_name: "BIONIC Standard",
+                plan_sub: "完全パーソナライズ・モデル",
+                plan_unit: "/ 足",
+                plan_feat_1: "理学療法士による歩行・動作分析",
+                plan_feat_2: "フルカスタム3Dプリント製造 (TPU)",
+                plan_feat_3: "フィッティング調整・適合評価",
+                repeat_label: "生涯続く価値 (LTV)",
+                repeat_desc: "データは永久保存。2足目（仕事用・ジム用など）は <strong>$150</strong> で作成可能です。",
+                plan_cta: "特別価格で申し込む",
+
+                faq_1_q: "来店は必要ですか？",
+                faq_1_a: "はい。初回は正確な歩行分析とフィッティングのため、対面での評価が必要です。2回目以降はオンラインで注文可能です。",
+                faq_2_q: "どれくらい持ちますか？",
+                faq_2_a: "使用頻度によりますが、通常1〜2年です。従来のフォーム素材よりもヘタリにくく、耐久性に優れています。",
+
+                contact_title: "まずは無料相談から",
+                contact_desc: "あなたの足のお悩みをお聞かせください。無理な勧誘は一切いたしません。",
+                form_name: "お名前",
+                form_email: "メールアドレス",
+                form_message: "ご相談内容・現在の症状",
+                form_btn: "相談を申し込む"
+            }
+        };
+
+        let currentLang = 'en';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ja' : 'en';
+            updateContent();
+            document.getElementById('lang-display').textContent = currentLang === 'en' ? 'EN / JP' : 'JP / EN';
+            document.documentElement.lang = currentLang;
+        }
+
+        function updateContent() {
+            document.querySelectorAll('[data-i18n]').forEach(element => {
+                const key = element.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    element.innerHTML = translations[currentLang][key];
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

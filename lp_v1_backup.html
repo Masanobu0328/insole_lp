@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MASA CAD - 機能的インソール</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans JP', sans-serif; }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1552674605-46f5e83204df?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #3b82f6, #06b6d4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-50 bg-gray-900/90 backdrop-blur border-b border-gray-800">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-black tracking-tighter text-white">MASA <span class="text-blue-500">CAD</span></a>
+            <a href="#contact" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-full font-bold transition duration-300 text-sm">無料相談・予約</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-bg h-screen flex items-center justify-center text-center px-4">
+        <div class="max-w-4xl mx-auto">
+            <p class="text-blue-400 font-bold tracking-widest mb-4 uppercase">MEDICAL × 3D TECHNOLOGY</p>
+            <h1 class="text-5xl md:text-7xl font-black mb-6 leading-tight">
+                その痛み、足の<br>
+                <span class="gradient-text">「形」ではなく「動き」</span><br>
+                が原因かもしれません。
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 mb-10 max-w-2xl mx-auto">
+                理学療法士が「あなたの歩き方」を解析して設計する。<br>
+                医学と3Dプリンティングが生んだ、世界に一つの機能改善インソール。
+            </p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#contact" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-full font-bold text-lg transition duration-300 shadow-lg shadow-blue-500/30">
+                    無料カウンセリングを予約
+                </a>
+                <a href="#features" class="border border-gray-500 hover:border-white text-gray-300 hover:text-white px-8 py-4 rounded-full font-bold text-lg transition duration-300">
+                    詳細を見る
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Problem Section -->
+    <section class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">なぜ、高いインソールを作っても<br>膝や腰が痛むのか？</h2>
+                <div class="w-24 h-1 bg-blue-500 mx-auto rounded"></div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="https://images.unsplash.com/photo-1595514020180-272493363e84?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="従来のインソールの問題点" class="rounded-xl shadow-2xl grayscale hover:grayscale-0 transition duration-500">
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-4 text-red-400">従来のインソールは「静止画」です。</h3>
+                    <p class="text-gray-300 leading-relaxed mb-6">
+                        既存のオーダーメイドインソールの多くは、止まっている状態の「足型」や「足圧」だけを見て作られています。<br><br>
+                        しかし、膝や腰に痛みが出るのはいつでしょうか？<br>
+                        そう、<strong>「歩いている時（動いている時）」</strong>です。<br><br>
+                        動きの中で、膝がどうねじれるか、骨盤がどう傾くか。<br>
+                        そこを見ずに「足の形」だけを合わせても、根本的な解決にはなりません。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="features" class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <p class="text-blue-400 font-bold tracking-widest mb-2">THE SOLUTION</p>
+                <h2 class="text-3xl md:text-4xl font-bold mb-8">「足」から「全身」を整える<br>MASA CADのアプローチ</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-gray-800 p-8 rounded-2xl border border-gray-700 hover:border-blue-500 transition duration-300">
+                    <div class="text-5xl mb-6">🏃</div>
+                    <h3 class="text-xl font-bold mb-3">理学療法士による<br>「動作分析」</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        現役PTがあなたの歩行をチェック。「かかとの角度」が腰の反りにどう影響しているか、「足の着き方」が膝のねじれをどう生んでいるか、全身の連動性を評価します。
+                    </p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="bg-gray-800 p-8 rounded-2xl border border-gray-700 hover:border-blue-500 transition duration-300">
+                    <div class="text-5xl mb-6">📐</div>
+                    <h3 class="text-xl font-bold mb-3">3Dラティス構造による<br>「超軽量・機能性」</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        最新の3Dプリンタ（TPU素材）を使用。内部を「ラティス（格子）構造」にすることで、驚きの軽さと、バネのような反発力を実現。蒸れにくく、水洗いも可能で衛生的です。
+                    </p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="bg-gray-800 p-8 rounded-2xl border border-gray-700 hover:border-blue-500 transition duration-300">
+                    <div class="text-5xl mb-6">⚖️</div>
+                    <h3 class="text-xl font-bold mb-3">左右差を埋める<br>「精密アライメント」</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        骨盤の高さや脚長差に合わせて、ミクロン単位で高さを調整。片足立ちが安定し、歩行速度が自然と上がる感覚を体感してください。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Material Details Section -->
+    <section class="py-20 bg-gray-800 relative overflow-hidden">
+        <div class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-10"></div>
+        <div class="container mx-auto px-6 relative z-10 grid md:grid-cols-2 gap-12 items-center">
+            <div>
+                <h3 class="text-3xl font-bold mb-6">素材：TPU × 3Dプリント</h3>
+                <ul class="space-y-4">
+                    <li class="flex items-start">
+                        <span class="text-blue-500 mr-3 text-xl">✓</span>
+                        <div>
+                            <strong class="block text-white">圧倒的な軽さ</strong>
+                            <span class="text-gray-400 text-sm">ラティス構造（網目状）により、従来のインソールにはない軽さを実現。長時間の歩行でも足が重くなりません。</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-blue-500 mr-3 text-xl">✓</span>
+                        <div>
+                            <strong class="block text-white">水洗いOK・速乾</strong>
+                            <span class="text-gray-400 text-sm">汗をかいても丸洗い可能。常に清潔な状態を保てます。ジムやスポーツでの使用にも最適です。</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="text-blue-500 mr-3 text-xl">✓</span>
+                        <div>
+                            <strong class="block text-white">適切な反発力</strong>
+                            <span class="text-gray-400 text-sm">柔らかすぎるクッションは逆に疲れます。MASA CADは構造による適度な反発力で、次の一歩をサポートします。</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="bg-gray-700 h-80 rounded-xl flex items-center justify-center border border-gray-600">
+                <div class="text-center">
+                    <p class="text-gray-500 mb-2">※ここに3Dプリント中の映像や</p>
+                    <p class="text-gray-500">ラティス構造のアップ写真を配置</p>
+                    <div class="mt-4 text-6xl opacity-20">🧊</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="py-20 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Plan & Price</h2>
+                <p class="text-gray-400">あなたの悩みと目的に合わせたプランをお選びください。</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Standard Plan (Take) -->
+                <div class="bg-gray-800 rounded-2xl p-8 border border-gray-700 relative">
+                    <div class="absolute top-0 right-0 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-bl-lg rounded-tr-lg">RECOMMENDED</div>
+                    <h3 class="text-2xl font-bold mb-2">STANDARD (竹)</h3>
+                    <p class="text-gray-400 text-sm mb-6">痛みの根本改善を目指すスタンダードモデル</p>
+                    <div class="text-4xl font-bold mb-6">$300 <span class="text-lg text-gray-500 font-normal">/ set</span></div>
+                    
+                    <ul class="space-y-3 mb-8 text-gray-300">
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span> 理学療法士による歩行分析</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span> 全身アライメント調整設計</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span> TPU 3Dプリント製造</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span> 初期フィッティング調整</li>
+                        <li class="flex items-center"><span class="text-blue-500 mr-2">✓</span> 製作期間：約1週間</li>
+                    </ul>
+                    <a href="#contact" class="block text-center w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition duration-300">
+                        このプランを相談する
+                    </a>
+                </div>
+
+                <!-- Premium Plan (Matsu) -->
+                <div class="bg-gradient-to-br from-gray-800 to-gray-800 border border-yellow-600/50 rounded-2xl p-8 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-yellow-500 via-yellow-300 to-yellow-500"></div>
+                    <h3 class="text-2xl font-bold mb-2 text-yellow-500">ATHLETE (松)</h3>
+                    <p class="text-gray-400 text-sm mb-6">パフォーマンスを追求する完全パーソナライズ</p>
+                    <div class="text-4xl font-bold mb-6 text-white">$500 <span class="text-lg text-gray-500 font-normal">/ set</span></div>
+                    
+                    <ul class="space-y-3 mb-8 text-gray-300">
+                        <li class="flex items-center"><span class="text-yellow-500 mr-2">★</span> <strong>STANDARDの全機能</strong></li>
+                        <li class="flex items-center"><span class="text-yellow-500 mr-2">★</span> <span class="text-white font-bold">優先製作（Express）</span></li>
+                        <li class="flex items-center"><span class="text-yellow-500 mr-2">★</span> <span class="text-white font-bold">1年間の再調整・メンテナンス無料</span></li>
+                        <li class="flex items-center"><span class="text-yellow-500 mr-2">★</span> 定期的な歩行再チェック付き</li>
+                        <li class="flex items-center"><span class="text-yellow-500 mr-2">★</span> 専用ケース付属（予定）</li>
+                    </ul>
+                    <a href="#contact" class="block text-center w-full bg-yellow-600 hover:bg-yellow-700 text-white font-bold py-3 rounded-lg transition duration-300 shadow-lg shadow-yellow-500/20">
+                        プレミアムで作成する
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section class="py-20 bg-gray-800">
+        <div class="container mx-auto px-6 max-w-4xl flex flex-col md:flex-row items-center gap-10">
+            <div class="w-48 h-48 bg-gray-600 rounded-full flex-shrink-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80');">
+                <!-- ここに本人の顔写真を配置 -->
+            </div>
+            <div>
+                <h3 class="text-2xl font-bold mb-2">開発者：Masa</h3>
+                <p class="text-blue-400 font-bold mb-4">理学療法士 (Physical Therapist) / エンジニア</p>
+                <p class="text-gray-300 leading-relaxed">
+                    「なぜ痛みは繰り返すのか？」<br>
+                    臨床現場で多くの患者様と向き合う中で、静的なアプローチの限界を感じ、自らCADソフトウェアを開発。<br>
+                    理学療法士としての「目」と、エンジニアとしての「技術」を融合させ、動きの中から根本原因を解決するインソールを提供しています。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / CTA -->
+    <section id="contact" class="py-24 bg-blue-900/20">
+        <div class="container mx-auto px-6 text-center max-w-3xl">
+            <h2 class="text-3xl md:text-5xl font-black mb-8">あなたの足と、一生付き合うために。</h2>
+            <p class="text-xl text-gray-300 mb-10">
+                まずは無料カウンセリングで、あなたの「歩きの癖」を知ることから始めませんか？<br>
+                無理な勧誘は一切ありません。
+            </p>
+            
+            <form class="bg-gray-800 p-8 rounded-2xl shadow-2xl text-left border border-gray-700">
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-gray-400 text-sm font-bold mb-2">お名前</label>
+                        <input type="text" class="w-full bg-gray-900 text-white border border-gray-700 rounded-lg py-3 px-4 focus:outline-none focus:border-blue-500" placeholder="山田 太郎">
+                    </div>
+                    <div>
+                        <label class="block text-gray-400 text-sm font-bold mb-2">メールアドレス</label>
+                        <input type="email" class="w-full bg-gray-900 text-white border border-gray-700 rounded-lg py-3 px-4 focus:outline-none focus:border-blue-500" placeholder="taro@example.com">
+                    </div>
+                </div>
+                <div class="mb-8">
+                    <label class="block text-gray-400 text-sm font-bold mb-2">ご相談内容・現在の症状</label>
+                    <textarea class="w-full bg-gray-900 text-white border border-gray-700 rounded-lg py-3 px-4 focus:outline-none focus:border-blue-500 h-32" placeholder="歩くと膝の内側が痛くなる、立ち仕事で腰が重い、など"></textarea>
+                </div>
+                <button type="button" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-lg text-lg transition duration-300 shadow-lg shadow-blue-600/40">
+                    無料カウンセリングを申し込む
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 border-t border-gray-800 py-10 text-center">
+        <p class="text-gray-500 text-sm">&copy; 2026 MASA CAD Insole. All Rights Reserved.</p>
+    </footer>
+
+</body>
+</html>
